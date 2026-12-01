@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 #=====================Logging Function================================
+=======
+>>>>>>> 89caa56aa1e4620a5e7efe0fe2451b9c71f9e7b4
 
 function Write-ServerLog {
     param(
@@ -29,6 +32,7 @@ function Test-Server {
 }
 
 Export-ModuleMember -Function @('Write-ServerLog', 'Test-Server')
+<<<<<<< HEAD
 Get-Command Write-ServerLog, Test-Server
 
 
@@ -71,3 +75,5 @@ Invoke-Command -ComputerName 192.168.100.20 -Credential $cred -ScriptBlock {
     Promote-DC
 }
 Get-CimInstance Win32_ComputerSystem | Select-Object Name, Domain, PartOfDomain
+=======
+>>>>>>> 89caa56aa1e4620a5e7efe0fe2451b9c71f9e7b4
