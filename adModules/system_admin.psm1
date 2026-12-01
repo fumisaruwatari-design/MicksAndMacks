@@ -65,3 +65,9 @@ Export-ModuleMember -Function @(
 
 Import-Module "C:\Users\Administrator\Documents\MicksAndMacks\adModules\system_admin.psm1" -Force
 Get-Command Write-ServerLog, Test-Server, Promote-DC
+#after exit
+Invoke-Command -ComputerName 192.168.100.20 -Credential $cred -ScriptBlock {
+    Import-Module "C:\Users\Administrator\Documents\MicksAndMacks\adModules\system_admin.psm1" -Force
+    Promote-DC
+}
+Get-CimInstance Win32_ComputerSystem | Select-Object Name, Domain, PartOfDomain
